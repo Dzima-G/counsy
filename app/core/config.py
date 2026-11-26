@@ -56,6 +56,18 @@ class EmbeddingSettings(BaseModel):
     url: str = Field(default="http://embedder:80", description="Url for connecting container embedder")
 
 
+class PromptLang(StrEnum):
+    EN = "en"
+    RU = "ru"
+
+
+class LLMSettings(BaseModel):
+    base_url: str = Field(default="http://host.docker.internal:11434", description="Base URL for LLM")
+    model: str = Field(default="Qwen3-8B-Q4_K_M:latest", description="Model to use")
+    prompt_lang: PromptLang = Field(default=PromptLang.RU, description="System prompt language")
+    response_language: str = Field(default="Russian", description="Response language")
+
+
 class Settings(BaseSettings):
     app_name: str = "Counsy"
     debug: bool = False
@@ -63,6 +75,7 @@ class Settings(BaseSettings):
     db: DBSettings = DBSettings()
     redis: RedisSettings = RedisSettings()
     embedder: EmbeddingSettings = EmbeddingSettings()
+    llm: LLMSettings = LLMSettings()
 
     model_config = SettingsConfigDict(
         env_file=DOTENV_PATH,
