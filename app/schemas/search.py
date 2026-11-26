@@ -4,14 +4,10 @@ from pydantic import BaseModel
 
 
 class SearchQuery(BaseModel):
-    """Search Query."""
-
     question: str
 
 
 class SearchResult(BaseModel):
-    """Search Result."""
-
     content: str
     """Chunk content."""
     title: str
@@ -20,3 +16,10 @@ class SearchResult(BaseModel):
     """Document source."""
     document_id: UUID
     """Document ID."""
+
+
+class AskResponse(BaseModel):
+    answer: str
+    """Response LLM."""
+    sources: list[SearchResult]
+    """Search Result."""
